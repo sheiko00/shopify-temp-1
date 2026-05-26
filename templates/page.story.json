@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-story",
+      "block_order": ["ch1","q1","ch2","q2","ch3"],
+      "blocks": {
+        "ch1": {
+          "type": "chapter",
+          "settings": {
+            "label": "THE ORIGIN · البداية",
+            "heading_ar": "من أرض النخيل",
+            "heading_en": "From the land of palms",
+            "body_ar": "وُلدت فكرة إرث في المدينة المنورة، بين نخلة وأخرى، في صمت البساتين القديمة. كانت الرؤية واضحة منذ البداية: أن نجمع أفضل ما أنتجته أرض الحجاز في علامة تجارية فاخرة موحّدة.",
+            "body_en": "The idea of IRTH was born in Madinah, between one palm and another, in the silence of ancient groves. The vision was clear from the start: to gather the finest products of the Hijaz land under one unified luxury brand."
+          }
+        },
+        "q1": {
+          "type": "quote",
+          "settings": {
+            "quote_ar": "إرث ليست مجرد علامة — هي موقف من الجمال.",
+            "quote_en": "IRTH is not merely a brand — it is a stance on beauty."
+          }
+        },
+        "ch2": {
+          "type": "chapter",
+          "settings": {
+            "label": "THE MISSION · الرسالة",
+            "heading_ar": "تحمل النقاء ويصنع الأثر",
+            "heading_en": "Carry purity, leave a mark",
+            "body_ar": "نؤمن أن الفاخر لا يُقاس بالثمن، بل بالقصة التي يحملها. كل منتج في إرث اختُير بدقة متناهية — من المصدر إلى التغليف إلى اللحظة التي يصل فيها إلى يديك.",
+            "body_en": "We believe luxury is not measured by price, but by the story it carries. Every IRTH product is selected with meticulous care — from source to packaging to the moment it reaches your hands."
+          }
+        },
+        "q2": {
+          "type": "quote",
+          "settings": {
+            "quote_ar": "نحن لا نبيع منتجات — نحن نبيع حضوراً يدوم.",
+            "quote_en": "We do not sell products — we sell a presence that endures."
+          }
+        },
+        "ch3": {
+          "type": "chapter",
+          "settings": {
+            "label": "THE VISION · الرؤية",
+            "heading_ar": "إرث لكل من يؤمن بالأصل",
+            "heading_en": "IRTH for all who believe in origin",
+            "body_ar": "نطمح أن تكون إرث المرجع الأول في العالم للفاخر المستوحى من التراث الإسلامي والحجازي. ليس للعرب وحدهم — بل لكل من يفهم قيمة الجذور.",
+            "body_en": "We aspire for IRTH to be the world's first reference for luxury inspired by Islamic and Hijazi heritage. Not for Arabs alone — but for all who understand the value of roots."
+          }
+        }
+      },
+      "settings": {
+        "video_url": "",
+        "label": "Story · القصة",
+        "heading_ar": "من وحي المدينة",
+        "heading_en": "Inspired by Madinah",
+        "arabic_sub": "قصة إرث"
+      }
+    },
+    "contact": {
+      "type": "contact-b2b",
+      "settings": {}
+    }
+  },
+  "order": ["main","contact"]
+}

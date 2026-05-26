@@ -1,0 +1,19 @@
+{% comment %} IRTH — 404 page {% endcomment %}
+<div style="min-height:80vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:120px 40px;background:var(--cream)">
+  <p style="font-family:var(--font-label);font-size:0.58rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;margin-bottom:20px">404</p>
+  <h1 style="font-family:var(--font-display);font-size:clamp(3rem,8vw,6rem);font-weight:300;color:var(--ink);margin-bottom:12px">Not Found</h1>
+  <span style="font-family:var(--font-arabic);font-size:2.5rem;color:var(--gold);display:block;margin-bottom:40px">الصفحة غير موجودة</span>
+  <a href="{{ routes.root_url }}" class="btn-gold">
+    <span class="ar-text">العودة للرئيسية</span><span class="en-text">Back to Home</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "Not Found",
+  "tag": "div",
+  "settings": [],
+  "presets": [{ "name": "Not Found" }]
+}
+{% endschema %}

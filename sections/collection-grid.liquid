@@ -1,0 +1,104 @@
+{% comment %} IRTH — Collection product grid with filter bar {% endcomment %}
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">
+    <span class="ar-text">الكل</span><span class="en-text">All</span>
+  </button>
+  <button class="filter-btn" data-filter="dates">
+    <span class="ar-text">تمور</span><span class="en-text">Dates</span>
+  </button>
+  <button class="filter-btn" data-filter="honey">
+    <span class="ar-text">عسل</span><span class="en-text">Honey</span>
+  </button>
+  <button class="filter-btn" data-filter="spices">
+    <span class="ar-text">توابل</span><span class="en-text">Spices</span>
+  </button>
+  <button class="filter-btn" data-filter="incense">
+    <span class="ar-text">بخور</span><span class="en-text">Incense</span>
+  </button>
+  <button class="filter-btn" data-filter="soul">
+    <span class="ar-text">ركن الروح</span><span class="en-text">Soul Corner</span>
+  </button>
+  <button class="filter-btn" data-filter="gifts">
+    <span class="ar-text">هدايا</span><span class="en-text">Gifts</span>
+  </button>
+  <span class="filter-count ar-text">{{ collection.products_count }} منتجاً</span>
+  <span class="filter-count en-text" style="display:none">{{ collection.products_count }} Products</span>
+</div>
+
+<!-- GRID -->
+<section id="collection-grid">
+
+  {%- comment -%} Group products by type/tag for section headers {%- endcomment -%}
+  {%- assign categories = 'dates,honey,spices,incense,soul,gifts' | split: ',' -%}
+  {%- assign category_labels_ar = 'التمور المدينية,العسل والسدر,التوابل والأعشاب,البخور والعطور,ركن الروح,صناديق الهدايا' | split: ',' -%}
+  {%- assign category_labels_en = 'Madinah Dates,Honey & Sidr,Spices & Herbs,Incense & Fragrances,Soul Corner,Gift Boxes' | split: ',' -%}
+
+  {%- for cat in categories -%}
+    {%- assign cat_products = collection.products | where: 'type', cat -%}
+    {%- if cat_products.size > 0 -%}
+      <h2 class="grid-section-title reveal" data-category="{{ cat }}">
+        <span class="ar-text">{{ category_labels_ar[forloop.index0] }}</span>
+        <span class="en-text">{{ category_labels_en[forloop.index0] }}</span>
+      </h2>
+      <div class="product-grid">
+        {%- for product in cat_products -%}
+          {%- render 'product-card', product: product, category: cat -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%}
+    Fallback: if products aren't typed, show all in one grid.
+    Remove this block once products have types set in Shopify admin.
+  {%- endcomment -%}
+  {%- assign typed_count = 0 -%}
+  {%- for cat in categories -%}
+    {%- assign n = collection.products | where: 'type', cat | size -%}
+    {%- assign typed_count = typed_count | plus: n -%}
+  {%- endfor -%}
+  {%- if typed_count == 0 -%}
+    <div class="product-grid">
+      {%- for product in collection.products -%}
+        {%- assign cat_tag = '' -%}
+        {%- for tag in product.tags -%}
+          {%- if categories contains tag -%}{%- assign cat_tag = tag -%}{%- endif -%}
+        {%- endfor -%}
+        {%- render 'product-card', product: product, category: cat_tag -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <!-- EDITORIAL BANNER (mid-grid) -->
+  {%- if section.settings.show_banner -%}
+  <div class="editorial-banner">
+    <span class="editorial-banner-arabic">{{ section.settings.banner_ar | default: 'إرث ليست متجراً — هي ذاكرة.' }}</span>
+    <p class="editorial-banner-en">{{ section.settings.banner_en | default: 'IRTH is not a store — it is a memory.' }}</p>
+    <p class="editorial-banner-sub ar-text">{{ section.settings.banner_sub_ar | default: 'كل قطعة تحمل قصة أرض ووقت وإنسان.' }}</p>
+    <p class="editorial-banner-sub en-text">{{ section.settings.banner_sub_en | default: 'Each piece carries the story of a land, a time, and a person.' }}</p>
+  </div>
+  {%- endif -%}
+
+</section>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_banner",
+      "label": "Show editorial banner",
+      "default": true
+    },
+    { "type": "text",     "id": "banner_ar",     "label": "Banner headline (AR)" },
+    { "type": "text",     "id": "banner_en",     "label": "Banner headline (EN)" },
+    { "type": "textarea", "id": "banner_sub_ar", "label": "Banner sub (AR)" },
+    { "type": "textarea", "id": "banner_sub_en", "label": "Banner sub (EN)" }
+  ],
+  "presets": [{ "name": "Collection Grid" }]
+}
+{% endschema %}

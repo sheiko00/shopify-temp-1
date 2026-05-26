@@ -1,0 +1,61 @@
+{
+  "general": {
+    "password_page": {
+      "login_form_heading": "الدخول بكلمة المرور",
+      "login_form_password_label": "كلمة المرور",
+      "login_form_password_placeholder": "كلمة المرور",
+      "login_form_submit": "دخول",
+      "signup_button_text": "أبلغني عند الإطلاق",
+      "signup_form_success": "سنرسل لك بريداً إلكترونياً عند الإطلاق!"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "أضف للسلة",
+      "sold_out": "نفد المخزون",
+      "unavailable": "غير متاح",
+      "enquire": "استعلم"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "سلة المشتريات",
+      "empty": "سلتك فارغة",
+      "checkout": "المتابعة للدفع",
+      "update": "تحديث السلة",
+      "remove": "إزالة",
+      "subtotal": "المجموع الجزئي",
+      "total": "الإجمالي"
+    }
+  },
+  "collections": {
+    "general": {
+      "all": "الكل",
+      "dates": "تمور",
+      "honey": "عسل",
+      "spices": "توابل وأعشاب",
+      "incense": "بخور",
+      "soul": "ركن الروح",
+      "gifts": "هدايا"
+    }
+  },
+  "navigation": {
+    "collection": "المجموعة",
+    "story": "القصة",
+    "gifting": "الهدايا",
+    "trade": "الشراكة",
+    "contact": "التواصل",
+    "home": "الرئيسية"
+  },
+  "contact": {
+    "form": {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "company": "الشركة",
+      "market": "السوق المستهدف",
+      "message": "الرسالة",
+      "send": "إرسال",
+      "success": "تم استلام رسالتك. سنتواصل معك قريباً."
+    }
+  }
+}

@@ -1,0 +1,82 @@
+<style>
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 56px;
+  background: rgba(10,8,6,0);
+  border-bottom: 1px solid rgba(201,164,92,0);
+  transition: background 0.4s ease, border-color 0.4s ease, padding 0.4s ease;
+  backdrop-filter: blur(0px);
+}
+#nav.scrolled {
+  background: rgba(10,8,6,0.92);
+  border-bottom-color: rgba(201,164,92,0.18);
+  backdrop-filter: blur(20px);
+  padding: 12px 56px;
+}
+#nav.nav-solid {
+  background: rgba(10,8,6,0.92);
+  border-bottom-color: rgba(201,164,92,0.18);
+  backdrop-filter: blur(20px);
+}
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-logo-img { height: 42px; width: auto; display: block; filter: drop-shadow(0 0 6px rgba(201,168,76,0.2)); transition: filter 0.3s, transform 0.3s; }
+.nav-logo:hover .nav-logo-img { filter: drop-shadow(0 0 14px rgba(201,168,76,0.55)); transform: scale(1.04); }
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a { font-family: var(--font-label); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--stone); text-transform: uppercase; transition: color 0.3s; }
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+.nav-hamburger span { display: block; width: 22px; height: 1px; background: var(--stone); transition: all 0.3s; }
+.nav-lang-toggle { font-family: var(--font-label); font-size: 0.6rem; letter-spacing: 0.25em; color: var(--stone); background: none; border: 1px solid rgba(201,164,92,0.3); padding: 5px 12px; cursor: pointer; transition: all 0.3s; }
+.nav-lang-toggle:hover { color: var(--gold); border-color: var(--gold); }
+@media (max-width: 900px) {
+  #nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+}
+</style>
+
+<nav id="nav" {% if template.name != 'index' %}class="nav-solid"{% endif %} role="navigation">
+  <a href="{{ routes.root_url }}" class="nav-logo" aria-label="{{ shop.name }}">
+    <img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name }}" class="nav-logo-img nav-logo-img-light" width="42" height="95">
+    <img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name }}" class="nav-logo-img nav-logo-img-dark"  width="42" height="95" aria-hidden="true">
+  </a>
+
+  <div class="nav-links">
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}"{% if link.active %} class="active"{% endif %}>
+        <span class="ar-text">{{ link.title }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+
+  <div style="display:flex;align-items:center;gap:16px;">
+    <button class="nav-lang-toggle" id="lang-toggle" aria-label="Toggle language">EN</button>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile overlay -->
+<div class="nav-mobile-overlay" role="dialog" aria-label="Navigation menu" style="display:none">
+  <button class="nav-mobile-close" aria-label="Close menu">CLOSE</button>
+  {%- for link in section.settings.menu.links -%}
+    <a href="{{ link.url }}">{{ link.title }}</a>
+    <div class="nav-mobile-rule"></div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

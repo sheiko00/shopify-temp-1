@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-detail",
+      "settings": {
+        "show_add_to_cart": false
+      }
+    },
+    "contact": {
+      "type": "contact-b2b",
+      "settings": {
+        "heading_ar": "استعلم عن هذا المنتج",
+        "heading_en": "Enquire about this product"
+      }
+    }
+  },
+  "order": ["main","contact"]
+}

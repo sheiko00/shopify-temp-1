@@ -1,0 +1,56 @@
+{% comment %} IRTH — Brand World 3-up Grid {% endcomment %}
+<section id="brand-world">
+  <div class="bw-header container reveal">
+    <p class="section-label">عالم إرث · THE IRTH UNIVERSE</p>
+    <h2 class="bw-title">
+      <span class="ar-text">حيث يلتقي<br><em>الموروث بالحاضر</em></span>
+      <span class="en-text">Where <em>heritage</em><br>meets the present</span>
+    </h2>
+  </div>
+  <div class="bw-grid">
+    {%- for block in section.blocks -%}
+      <div class="bw-card reveal" data-delay="{{ forloop.index0 | times: 0.12 }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.image.alt | escape }}" loading="lazy">
+        {%- else -%}
+          <img src="{{ 'product-' | append: forloop.index | append: '.jpg' | asset_url }}" alt="IRTH" loading="lazy">
+        {%- endif -%}
+        <div class="bw-card-overlay">
+          <p class="bw-card-label">{{ block.settings.label | upcase }}</p>
+          <h3 class="bw-card-title ar-text">{{ block.settings.title_ar }}</h3>
+          <h3 class="bw-card-title en-text" style="font-family:var(--font-display);font-size:1.1rem;color:var(--cream)">{{ block.settings.title_en }}</h3>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand World",
+  "tag": "div",
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "card",
+      "name": "World Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "label", "label": "Label (EN)", "default": "THE PHILOSOPHY" },
+        { "type": "text", "id": "title_ar", "label": "Arabic title", "default": "الصمت هو أعلى بياناتنا" },
+        { "type": "text", "id": "title_en", "label": "English title", "default": "Silence is our loudest statement" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand World",
+      "blocks": [
+        { "type": "card", "settings": { "label": "THE PHILOSOPHY", "title_ar": "الصمت هو أعلى بياناتنا", "title_en": "Silence is our loudest statement" } },
+        { "type": "card", "settings": { "label": "HERITAGE COLLECTIVE", "title_ar": "من المدينة إلى العالم", "title_en": "From Madinah to the world" } },
+        { "type": "card", "settings": { "label": "THE MAISON", "title_ar": "بيت إرث للتراث", "title_en": "IRTH House of Heritage" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

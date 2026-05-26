@@ -1,0 +1,82 @@
+{% comment %} IRTH — Varieties / Dates List {% endcomment %}
+<section id="varieties">
+  <div class="container">
+    <div class="varieties-grid">
+      <div class="reveal-left" style="position:relative">
+        <div class="varieties-image-wrap">
+          {%- if section.settings.image != blank -%}
+            <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.image.alt | escape }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'dates-cream-catalog.png' | asset_url }}" alt="Date varieties" loading="lazy">
+          {%- endif -%}
+        </div>
+        <div class="varieties-image-badge">
+          <div class="num">{{ section.settings.badge_num | default: '٩' }}</div>
+          <div class="caption">{{ section.settings.badge_caption | default: 'Curated Varieties' }}</div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <p class="section-label">{{ section.settings.label | default: 'التشكيلة · The Collection' }}</p>
+        <h2 class="varieties-h2">
+          <span class="ar-text">{{ section.settings.heading_ar | default: 'تشكيلة التمور —<br>تسع <em>تجارب</em> للحضور.' }}</span>
+          <span class="en-text">{{ section.settings.heading_en | default: 'Nine varieties,<br>nine <em>experiences</em> of presence.' }}</span>
+        </h2>
+        <p class="varieties-sub ar-text">{{ section.settings.sub_ar | default: 'كلّ صنف يحمل اسماً يصف جوهره، لا مجرد طعمه.' }}</p>
+        <p class="varieties-sub en-text" style="font-family:var(--font-label);font-size:0.85rem;line-height:1.9;color:var(--stone)">{{ section.settings.sub_en | default: 'Each variety carries a name describing its essence, not merely its taste.' }}</p>
+        <div class="varieties-items">
+          {%- for block in section.blocks -%}
+            <div class="variety-item" {{ block.shopify_attributes }}>
+              <span class="variety-num">{{ block.settings.num }}</span>
+              <span class="variety-arabic">{{ block.settings.name_ar }}</span>
+              <span class="variety-en">{{ block.settings.name_en }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Varieties",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "badge_num", "label": "Badge number", "default": "٩" },
+    { "type": "text", "id": "badge_caption", "label": "Badge caption", "default": "Curated Varieties" },
+    { "type": "text", "id": "label", "label": "Section label" },
+    { "type": "textarea", "id": "heading_ar", "label": "Arabic heading" },
+    { "type": "textarea", "id": "heading_en", "label": "English heading" },
+    { "type": "text", "id": "sub_ar", "label": "Arabic subtext" },
+    { "type": "text", "id": "sub_en", "label": "English subtext" }
+  ],
+  "blocks": [
+    {
+      "type": "variety",
+      "name": "Variety",
+      "settings": [
+        { "type": "text", "id": "num", "label": "Number", "default": "١" },
+        { "type": "text", "id": "name_ar", "label": "Arabic name", "default": "السكوني" },
+        { "type": "text", "id": "name_en", "label": "English name", "default": "Al-Sakuni" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Varieties",
+      "blocks": [
+        { "type": "variety", "settings": { "num": "١", "name_ar": "السكوني", "name_en": "Al-Sakuni" } },
+        { "type": "variety", "settings": { "num": "٢", "name_ar": "النبيل", "name_en": "Al-Nabil" } },
+        { "type": "variety", "settings": { "num": "٣", "name_ar": "المخملي", "name_en": "Al-Makhmalī" } },
+        { "type": "variety", "settings": { "num": "٤", "name_ar": "الروح", "name_en": "Al-Rūḥ" } },
+        { "type": "variety", "settings": { "num": "٥", "name_ar": "الصفوة", "name_en": "Al-Ṣafwa" } },
+        { "type": "variety", "settings": { "num": "٦", "name_ar": "المعتّق", "name_en": "Al-Muʿattaq" } },
+        { "type": "variety", "settings": { "num": "٧", "name_ar": "التوقيع", "name_en": "Al-Tawqīʿ" } },
+        { "type": "variety", "settings": { "num": "٨", "name_ar": "الرحيق", "name_en": "Al-Raḥīq" } },
+        { "type": "variety", "settings": { "num": "٩", "name_ar": "الهادئ", "name_en": "Al-Hādiʾ" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

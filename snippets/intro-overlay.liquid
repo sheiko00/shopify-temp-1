@@ -1,0 +1,67 @@
+<style>
+#intro-overlay { position:fixed;inset:0;z-index:9999;background:#0A0806;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden; }
+#intro-canvas { position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1s; }
+#intro-logo-wrap { position:relative;width:min(22vw,130px);opacity:0;transform:translateY(20px) scale(0.92);filter:drop-shadow(0 0 30px rgba(201,168,76,0));transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.16,1,.3,1),filter 1.2s ease; }
+#intro-logo-wrap img { width:100%;display:block; }
+#intro-logo-wrap::after { content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,240,180,0.6) 50%,transparent 70%);background-size:200% 100%;background-position:-100% 0;mix-blend-mode:screen;pointer-events:none; }
+#intro-logo-wrap.shimmer::after { animation:intro-shimmer 1.6s ease forwards; }
+@keyframes intro-shimmer { 0%{background-position:-100% 0} 100%{background-position:200% 0} }
+#intro-tagline { margin-top:28px;text-align:center;opacity:0; }
+#intro-tagline-ar { display:block;font-family:'Noto Naskh Arabic',serif;font-size:clamp(1rem,2.5vw,1.4rem);color:#E8D090;opacity:0; }
+#intro-tagline-sep { display:block;width:40px;height:1px;background:#C9A84C;margin:10px auto;transform:scaleX(0);transform-origin:center; }
+#intro-tagline-en { display:block;font-family:'Montserrat',sans-serif;font-size:clamp(0.5rem,1.2vw,0.7rem);letter-spacing:0.4em;color:#C9A84C;text-transform:uppercase;opacity:0; }
+#intro-arch { position:absolute;width:min(60vw,360px);height:min(85vh,640px);opacity:0;pointer-events:none; }
+#intro-skip { position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:none;border:none;color:rgba(201,168,76,0.5);font-family:'Montserrat',sans-serif;font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;cursor:pointer;padding:10px 20px;opacity:0;transition:color 0.3s; }
+#intro-progress { position:fixed;bottom:0;left:0;height:1px;width:0%;background:linear-gradient(to right,transparent,#C9A84C,transparent); }
+#intro-exit-veil { position:fixed;inset:0;background:#0A0806;opacity:0;pointer-events:none;z-index:10000; }
+</style>
+
+<div id="intro-overlay" aria-hidden="true">
+  <canvas id="intro-canvas"></canvas>
+  <div id="intro-exit-veil"></div>
+  <div id="intro-progress"></div>
+  <svg id="intro-arch" viewBox="0 0 300 520" fill="none">
+    <defs><linearGradient id="aG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E8D090" stop-opacity="0.08"/><stop offset="50%" stop-color="#C9A84C" stop-opacity="0.18"/><stop offset="100%" stop-color="#8A6820" stop-opacity="0.06"/></linearGradient></defs>
+    <path id="iAO" d="M20 480 L20 200 Q20 20 150 20 Q280 20 280 200 L280 480" stroke="url(#aG)" stroke-width="1" fill="none" stroke-dasharray="1400" stroke-dashoffset="1400"/>
+    <path id="iAI" d="M50 480 L50 210 Q50 60 150 60 Q250 60 250 210 L250 480" stroke="url(#aG)" stroke-width="0.5" fill="none" stroke-dasharray="1200" stroke-dashoffset="1200"/>
+  </svg>
+  <div id="intro-logo-wrap">
+    <img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name }}" width="130" height="294">
+  </div>
+  <div id="intro-tagline">
+    <span id="intro-tagline-ar">من وحي المدينة</span>
+    <span id="intro-tagline-sep"></span>
+    <span id="intro-tagline-en">Inspired by Madinah</span>
+  </div>
+</div>
+<button id="intro-skip" onclick="irthExitIntro()">SKIP</button>
+
+<script>
+(function(){
+  if(sessionStorage.getItem('irth_intro')){document.getElementById('intro-overlay').remove();document.getElementById('intro-skip').remove();return;}
+  sessionStorage.setItem('irth_intro','1');
+  const canvas=document.getElementById('intro-canvas'),ctx=canvas.getContext('2d');
+  let parts=[],animF;
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  function spawnP(){const cx=window.innerWidth/2,a=(Math.random()-0.5)*Math.PI*0.6-Math.PI/2,sp=0.3+Math.random()*0.8;return{x:cx+(Math.random()-0.5)*80,y:window.innerHeight*0.25+Math.random()*60,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0,maxLife:120+Math.random()*180,size:0.5+Math.random()*1.5,gold:Math.random()>0.4};}
+  function drawP(){ctx.clearRect(0,0,canvas.width,canvas.height);if(Math.random()>0.6)parts.push(spawnP());if(parts.length>120)parts.splice(0,5);parts=parts.filter(p=>p.life<p.maxLife);parts.forEach(p=>{p.life++;p.x+=p.vx;p.y+=p.vy;p.vy-=0.003;const t=p.life/p.maxLife,al=t<0.2?t/0.2:t>0.7?(1-t)/0.3:1;ctx.globalAlpha=al*0.7;ctx.fillStyle=p.gold?'#C9A84C':'#F0E0A0';ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;animF=requestAnimationFrame(drawP);}
+  function d(ms){return new Promise(r=>setTimeout(r,ms));}
+  async function run(){
+    drawP();await d(200);canvas.style.opacity='0.7';await d(600);
+    const arch=document.getElementById('intro-arch');arch.style.cssText+='opacity:1;transition:opacity 0.8s';
+    ['iAO','iAI'].forEach((id,i)=>{const el=document.getElementById(id);el.style.cssText+='transition:stroke-dashoffset '+(i?2.4:2)+'s cubic-bezier(.16,1,.3,1) '+(i?0.3:0)+'s';el.style.strokeDashoffset='0';});
+    await d(600);
+    const lw=document.getElementById('intro-logo-wrap');lw.style.cssText+='opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 0 40px rgba(201,168,76,0.35))';
+    await d(1000);lw.classList.add('shimmer');await d(400);
+    document.getElementById('intro-tagline').style.cssText+='opacity:1';
+    document.getElementById('intro-tagline-ar').style.cssText+='opacity:1;transition:opacity 0.9s ease';
+    await d(600);document.getElementById('intro-tagline-sep').style.cssText+='transform:scaleX(1);transition:transform 0.6s ease';
+    await d(400);document.getElementById('intro-tagline-en').style.cssText+='opacity:1;transition:opacity 0.7s ease';
+    await d(200);document.getElementById('intro-skip').style.cssText+='opacity:1;transition:opacity 0.8s ease';
+    await d(2400);irthExitIntro();
+  }
+  window.irthExitIntro=function(){cancelAnimationFrame(animF);const v=document.getElementById('intro-exit-veil');v.style.cssText='opacity:1;pointer-events:all;transition:opacity 0.9s cubic-bezier(.4,0,1,1)';setTimeout(()=>{document.getElementById('intro-overlay')?.remove();document.getElementById('intro-skip')?.remove();v.remove();},950);};
+  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+})();
+</script>

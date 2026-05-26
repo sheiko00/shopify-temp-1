@@ -1,0 +1,70 @@
+{% comment %} IRTH — Cart page {% endcomment %}
+<div class="cart-page">
+  <h1 class="reveal">
+    <span class="ar-text">سلة المشتريات</span>
+    <span class="en-text">Your Cart</span>
+  </h1>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-empty">
+      <p class="ar-text">سلتك فارغة. تصفّح مجموعتنا.</p>
+      <p class="en-text">Your cart is empty. Browse our collection.</p>
+      <a href="{{ routes.collections_url }}" class="btn-gold">
+        <span class="ar-text">المجموعة</span><span class="en-text">Shop Collection</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+  {%- else -%}
+    {%- form 'cart', cart -%}
+      {%- for item in cart.items -%}
+        <div class="cart-item">
+          <div class="cart-item-img">
+            <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" loading="lazy">
+          </div>
+          <div>
+            <p class="cart-item-name">{{ item.product.metafields.custom.name_ar | default: item.title }}</p>
+            <p class="cart-item-variant">{{ item.variant.title }}</p>
+          </div>
+          <div style="text-align:right">
+            <input
+              type="number"
+              name="updates[]"
+              value="{{ item.quantity }}"
+              min="0"
+              style="width:60px;border:1px solid rgba(201,164,92,0.3);padding:6px;font-family:var(--font-label);font-size:0.8rem;background:transparent;color:var(--ink);text-align:center"
+            >
+            <a href="{{ item.url_to_remove }}" style="display:block;font-family:var(--font-label);font-size:0.55rem;letter-spacing:0.15em;color:var(--stone);margin-top:8px;text-transform:uppercase;transition:color 0.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--stone)'">
+              <span class="ar-text">إزالة</span><span class="en-text">Remove</span>
+            </a>
+          </div>
+        </div>
+      {%- endfor -%}
+
+      <div class="cart-totals">
+        <div class="cart-total-line final">
+          <span class="ar-text">الإجمالي</span><span class="en-text">Total</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <div style="display:flex;gap:16px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap">
+          <button type="submit" name="update" class="btn-ghost" style="border:1px solid rgba(201,164,92,0.3)">
+            <span class="ar-text">تحديث السلة</span><span class="en-text">Update cart</span>
+          </button>
+          <button type="submit" name="checkout" class="cart-checkout-btn">
+            <span class="ar-text">المتابعة للدفع</span><span class="en-text">Checkout</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    {%- endform -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart Page",
+  "tag": "div",
+  "settings": [],
+  "presets": [{ "name": "Cart Page" }]
+}
+{% endschema %}

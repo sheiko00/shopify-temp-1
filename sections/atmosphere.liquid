@@ -1,0 +1,31 @@
+{% comment %} IRTH — Atmosphere full-bleed image section {% endcomment %}
+<section id="atmosphere">
+  {%- if section.settings.image != blank -%}
+    <img src="{{ section.settings.image | image_url: width: 2000 }}" alt="{{ section.settings.image.alt | escape }}" loading="lazy">
+  {%- else -%}
+    <img src="{{ 'atmosphere-bg.jpg' | asset_url }}" alt="IRTH atmosphere" loading="lazy">
+  {%- endif -%}
+  <div class="atmosphere-text">
+    <p class="atmosphere-quote">
+      <span class="ar-text">{{ section.settings.quote_ar | default: 'نحن لا نبيع منتجات —<br>نحن نبيع <em>حضوراً يدوم.</em>' }}</span>
+      <span class="en-text">{{ section.settings.quote_en | default: 'We do not sell products —<br>we sell <em>a presence that endures.</em>' }}</span>
+    </p>
+    <p class="atmosphere-arabic ar-text">{{ section.settings.sub_ar | default: '— إرث، من وحي المدينة' }}</p>
+    <p class="atmosphere-arabic en-text" style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.3em;color:var(--stone-lt)">{{ section.settings.sub_en | default: '— IRTH, Inspired by Madinah' }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Atmosphere",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "textarea", "id": "quote_ar", "label": "Quote (AR)" },
+    { "type": "textarea", "id": "quote_en", "label": "Quote (EN)" },
+    { "type": "text", "id": "sub_ar", "label": "Sub text (AR)" },
+    { "type": "text", "id": "sub_en", "label": "Sub text (EN)" }
+  ],
+  "presets": [{ "name": "Atmosphere" }]
+}
+{% endschema %}

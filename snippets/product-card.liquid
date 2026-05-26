@@ -1,0 +1,52 @@
+{% comment %}
+  IRTH — Product card snippet
+  Usage: {% render 'product-card', product: product, category: 'dates' %}
+{% endcomment %}
+
+{%- assign cat = category | default: product.type | downcase -%}
+{%- assign badge_ar = product.metafields.custom.badge_ar -%}
+{%- assign badge_en = product.metafields.custom.badge_en -%}
+{%- assign name_ar  = product.metafields.custom.name_ar  | default: product.title -%}
+{%- assign desc_ar  = product.metafields.custom.short_desc_ar -%}
+{%- assign variety  = product.metafields.custom.variety_label -%}
+
+<a href="{{ product.url }}" class="grid-card reveal" data-category="{{ cat }}">
+  <div class="grid-card-img">
+    <img
+      src="{{ product.featured_image | image_url: width: 600 }}"
+      alt="{{ product.featured_image.alt | default: name_ar | escape }}"
+      loading="lazy"
+      width="600"
+    >
+    <div class="grid-card-img-overlay"></div>
+    {%- if badge_ar != blank -%}
+      <span class="grid-card-badge ar-text">{{ badge_ar }}</span>
+      <span class="grid-card-badge en-text" style="display:none">{{ badge_en | default: badge_ar }}</span>
+    {%- elsif product.available == false -%}
+      <span class="grid-card-badge ar-text">نفد المخزون</span>
+      <span class="grid-card-badge en-text" style="display:none">Sold Out</span>
+    {%- endif -%}
+  </div>
+  <div class="grid-card-body">
+    <p class="grid-card-label">{{ product.type | default: cat | capitalize }}</p>
+    <h3 class="grid-card-name ar-text">{{ name_ar }}</h3>
+    <h3 class="grid-card-name en-text">{{ product.title }}</h3>
+    {%- if desc_ar != blank -%}
+      <p class="grid-card-desc ar-text">{{ desc_ar }}</p>
+    {%- else -%}
+      <p class="grid-card-desc ar-text">{{ product.description | strip_html | truncate: 80 }}</p>
+    {%- endif -%}
+    <p class="grid-card-desc en-text">{{ product.description | strip_html | truncate: 90 }}</p>
+    <div class="grid-card-footer">
+      <span class="grid-card-cta">
+        <span class="ar-text">استعلم</span><span class="en-text">Enquire</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </span>
+      {%- if variety != blank -%}
+        <span class="grid-card-variety ar-text">{{ variety }}</span>
+      {%- elsif product.variants.size > 1 -%}
+        <span class="grid-card-variety ar-text">{{ product.variants.size }} أصناف</span>
+      {%- endif -%}
+    </div>
+  </div>
+</a>

@@ -1,0 +1,126 @@
+{% comment %} IRTH — Trade / B2B partnerships page {% endcomment %}
+
+<!-- Hero -->
+<section style="position:relative;height:70vh;min-height:520px;overflow:hidden;background:var(--ink);display:flex;align-items:center">
+  {%- if section.settings.video_url != blank -%}
+    <video style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.35;pointer-events:none;filter:saturate(0.6)" autoplay muted loop playsinline>
+      <source src="{{ section.settings.video_url }}" type="video/mp4">
+    </video>
+  {%- endif -%}
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(28,23,16,0.75) 0%,rgba(28,23,16,0.35) 100%);z-index:1"></div>
+  <div style="position:relative;z-index:3;padding:0 80px;max-width:820px">
+    <span style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:24px">Trade · الشراكة</span>
+    <h1 style="font-family:var(--font-display);font-size:clamp(3rem,6vw,5.5rem);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:16px">
+      <span class="ar-text">{{ section.settings.heading_ar | default: 'شراكة تليق بالأثر' }}</span>
+      <span class="en-text">{{ section.settings.heading_en | default: 'A partnership worthy of lasting impact' }}</span>
+    </h1>
+    <p style="font-size:0.8rem;letter-spacing:0.12em;color:var(--stone-lt);line-height:1.9;max-width:540px" class="ar-text">{{ section.settings.sub_ar | default: 'نحن نختار شركاءنا كما نختار منتجاتنا — بمعيار الجودة والأثر لا الكمية.' }}</p>
+    <p style="font-size:0.8rem;letter-spacing:0.12em;color:var(--stone-lt);line-height:1.9;max-width:540px" class="en-text">{{ section.settings.sub_en | default: 'We choose our partners the way we choose our products — by the standard of quality and impact, not quantity.' }}</p>
+  </div>
+</section>
+
+<!-- Why IRTH stats -->
+<section style="background:var(--sand);padding:100px 80px">
+  <div class="container">
+    <p class="section-label reveal">Why IRTH · لماذا إرث</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:48px;margin-top:60px">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+        <div class="reveal" style="transition-delay:{{ forloop.index0 | times: 0.1 }}s" {{ block.shopify_attributes }}>
+          <div style="font-family:var(--font-display);font-size:3rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:12px">{{ block.settings.number }}</div>
+          <p style="font-family:var(--font-label);font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--stone);margin-bottom:8px">{{ block.settings.label_en }}</p>
+          <p style="font-family:var(--font-arabic);font-size:0.9rem;color:var(--stone)">{{ block.settings.label_ar }}</p>
+        </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- Trade tiers -->
+<section style="background:var(--ink);padding:100px 80px">
+  <div class="container">
+    <p class="section-label reveal" style="color:rgba(201,164,92,0.7)">Partnership Tiers · مستويات الشراكة</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;margin-top:60px">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'tier' -%}
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(201,164,92,0.12);padding:48px 40px;transition:background 0.3s" class="reveal" {{ block.shopify_attributes }}>
+          <p style="font-family:var(--font-label);font-size:0.58rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:20px">{{ block.settings.tier_label }}</p>
+          <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:300;color:var(--cream);margin-bottom:8px">
+            <span class="ar-text">{{ block.settings.title_ar }}</span>
+            <span class="en-text">{{ block.settings.title_en }}</span>
+          </h3>
+          <p style="font-size:0.78rem;line-height:1.9;color:var(--stone);margin-top:20px" class="ar-text">{{ block.settings.desc_ar }}</p>
+          <p style="font-size:0.78rem;line-height:1.9;color:var(--stone);margin-top:20px" class="en-text">{{ block.settings.desc_en }}</p>
+          <p style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.15em;color:var(--gold-dk);margin-top:24px">MOQ: {{ block.settings.moq }}</p>
+        </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- CTA to contact -->
+<section style="background:var(--cream);padding:100px 80px;text-align:center">
+  <p class="section-label reveal" style="justify-content:center">Begin · ابدأ</p>
+  <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:var(--ink);margin-bottom:40px" class="reveal">
+    <span class="ar-text">{{ section.settings.cta_heading_ar | default: 'ابدأ شراكتك مع إرث' }}</span>
+    <span class="en-text">{{ section.settings.cta_heading_en | default: 'Begin your IRTH partnership' }}</span>
+  </h2>
+  <a href="#contact" class="btn-gold reveal">
+    <span class="ar-text">تواصل معنا</span><span class="en-text">Get in touch</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "Trade Page",
+  "tag": "div",
+  "settings": [
+    { "type": "text",     "id": "video_url",      "label": "Hero video URL" },
+    { "type": "text",     "id": "heading_ar",     "label": "Hero heading (AR)" },
+    { "type": "text",     "id": "heading_en",     "label": "Hero heading (EN)" },
+    { "type": "textarea", "id": "sub_ar",         "label": "Hero sub (AR)" },
+    { "type": "textarea", "id": "sub_en",         "label": "Hero sub (EN)" },
+    { "type": "text",     "id": "cta_heading_ar", "label": "CTA heading (AR)" },
+    { "type": "text",     "id": "cta_heading_en", "label": "CTA heading (EN)" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistic",
+      "settings": [
+        { "type": "text", "id": "number",   "label": "Number / Value", "default": "25+" },
+        { "type": "text", "id": "label_en", "label": "Label (EN)",     "default": "Heritage Products" },
+        { "type": "text", "id": "label_ar", "label": "Label (AR)",     "default": "منتج تراثي" }
+      ]
+    },
+    {
+      "type": "tier",
+      "name": "Partnership Tier",
+      "settings": [
+        { "type": "text",     "id": "tier_label", "label": "Tier label",    "default": "IMPORTER" },
+        { "type": "text",     "id": "title_ar",   "label": "Title (AR)",    "default": "المستورد الحصري" },
+        { "type": "text",     "id": "title_en",   "label": "Title (EN)",    "default": "Exclusive Importer" },
+        { "type": "textarea", "id": "desc_ar",    "label": "Desc (AR)" },
+        { "type": "textarea", "id": "desc_en",    "label": "Desc (EN)" },
+        { "type": "text",     "id": "moq",        "label": "MOQ",           "default": "50 units" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trade Page",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "25+", "label_en": "Heritage Products", "label_ar": "منتج تراثي" } },
+        { "type": "stat", "settings": { "number": "4", "label_en": "Target Markets", "label_ar": "أسواق مستهدفة" } },
+        { "type": "stat", "settings": { "number": "B2B", "label_en": "Pre-launch Phase", "label_ar": "مرحلة ما قبل الإطلاق" } },
+        { "type": "tier", "settings": { "tier_label": "DISTRIBUTOR", "title_ar": "الموزّع", "title_en": "Distributor", "desc_ar": "توزيع إقليمي لمجموعة إرث الكاملة في سوق واحد.", "desc_en": "Regional distribution of the full IRTH range in one market.", "moq": "100 units" } },
+        { "type": "tier", "settings": { "tier_label": "RETAILER", "title_ar": "تاجر التجزئة", "title_en": "Retailer", "desc_ar": "عرض المجموعة في متاجر الفاخر والمفاهيمية.", "desc_en": "Stocking the collection in luxury and concept retail environments.", "moq": "20 units" } },
+        { "type": "tier", "settings": { "tier_label": "HOSPITALITY", "title_ar": "الضيافة الفاخرة", "title_en": "Luxury Hospitality", "desc_ar": "تعاون مع الفنادق والمنتجعات والتجارب الفاخرة.", "desc_en": "Collaboration with hotels, resorts, and luxury experience brands.", "moq": "Custom" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

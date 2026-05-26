@@ -1,0 +1,33 @@
+{% comment %} IRTH — Brand Statement Section {% endcomment %}
+<section id="statement">
+  <div class="container">
+    <div class="statement-inner">
+      <p class="section-label reveal">{{ section.settings.label | default: 'Our Philosophy · فلسفتنا' }}</p>
+      <h2 class="statement-h2 reveal">
+        <span class="ar-text">{{ section.settings.heading_ar | default: 'إرث ليست مجرد متجر —<br>هي <em>تجربة روحية وحضارية.</em>' }}</span>
+        <span class="en-text">{{ section.settings.heading_en | default: 'IRTH is not a store —<br>it is a <em>spiritual and cultural experience.</em>' }}</span>
+      </h2>
+      <p class="statement-body reveal ar-text">
+        {{ section.settings.body_ar | default: 'نجمع منتجات المدينة المنورة والحجاز والتراث الإسلامي النبوي في علامة تجارية فاخرة موحّدة. من عجوة المدينة إلى عسل السدر اليمني، ومن ورد الطائف إلى دهن العود الكمبودي — كل قطعة في إرث تحمل قصة.' }}
+      </p>
+      <p class="statement-body reveal en-text">
+        {{ section.settings.body_en | default: 'We bring together the finest products of Madinah, the Hijaz, and the Prophetic heritage into one unified luxury brand. From Ajwa dates to Yemeni Sidr honey, from Taif rose to Cambodian oud oil — every piece in IRTH carries a story.' }}
+      </p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Statement",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label" },
+    { "type": "textarea", "id": "heading_ar", "label": "Arabic Heading" },
+    { "type": "textarea", "id": "heading_en", "label": "English Heading" },
+    { "type": "textarea", "id": "body_ar", "label": "Arabic Body" },
+    { "type": "textarea", "id": "body_en", "label": "English Body" }
+  ],
+  "presets": [{ "name": "Brand Statement" }]
+}
+{% endschema %}

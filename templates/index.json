@@ -1,0 +1,88 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-video",
+      "settings": {
+        "video_url": "",
+        "eyebrow": "— من وحي المدينة · INSPIRED BY MADINAH —",
+        "heading_ar": "إرث",
+        "heading_en": "PURE HERITAGE · LASTING IMPACT",
+        "tagline_ar": "تحمل النقاء.. ويصنع الأثر",
+        "tagline_en": "Carries purity.. and leaves a mark",
+        "maison_text": "IRTHMADINA.COM"
+      }
+    },
+    "marquee": {
+      "type": "marquee-strip",
+      "settings": {}
+    },
+    "statement": {
+      "type": "statement",
+      "settings": {}
+    },
+    "products": {
+      "type": "featured-products",
+      "settings": {
+        "products_limit": 6
+      }
+    },
+    "brand_world": {
+      "type": "brand-world",
+      "block_order": ["bw1", "bw2", "bw3"],
+      "blocks": {
+        "bw1": {
+          "type": "card",
+          "settings": {
+            "label": "THE PHILOSOPHY",
+            "title_ar": "الصمت هو أعلى بياناتنا",
+            "title_en": "Silence is our loudest statement"
+          }
+        },
+        "bw2": {
+          "type": "card",
+          "settings": {
+            "label": "HERITAGE COLLECTIVE",
+            "title_ar": "من المدينة إلى العالم",
+            "title_en": "From Madinah to the world"
+          }
+        },
+        "bw3": {
+          "type": "card",
+          "settings": {
+            "label": "THE MAISON",
+            "title_ar": "بيت إرث للتراث",
+            "title_en": "IRTH House of Heritage"
+          }
+        }
+      }
+    },
+    "varieties": {
+      "type": "varieties",
+      "block_order": ["v1","v2","v3","v4","v5","v6","v7","v8","v9"],
+      "blocks": {
+        "v1": { "type": "variety", "settings": { "num": "١", "name_ar": "السكوني",  "name_en": "Al-Sakuni" } },
+        "v2": { "type": "variety", "settings": { "num": "٢", "name_ar": "النبيل",   "name_en": "Al-Nabil" } },
+        "v3": { "type": "variety", "settings": { "num": "٣", "name_ar": "المخملي",  "name_en": "Al-Makhmalī" } },
+        "v4": { "type": "variety", "settings": { "num": "٤", "name_ar": "الروح",    "name_en": "Al-Rūḥ" } },
+        "v5": { "type": "variety", "settings": { "num": "٥", "name_ar": "الصفوة",   "name_en": "Al-Ṣafwa" } },
+        "v6": { "type": "variety", "settings": { "num": "٦", "name_ar": "المعتّق",  "name_en": "Al-Muʿattaq" } },
+        "v7": { "type": "variety", "settings": { "num": "٧", "name_ar": "التوقيع",  "name_en": "Al-Tawqīʿ" } },
+        "v8": { "type": "variety", "settings": { "num": "٨", "name_ar": "الرحيق",   "name_en": "Al-Raḥīq" } },
+        "v9": { "type": "variety", "settings": { "num": "٩", "name_ar": "الهادئ",   "name_en": "Al-Hādiʾ" } }
+      }
+    },
+    "origin": {
+      "type": "origin",
+      "settings": {}
+    },
+    "atmosphere": {
+      "type": "atmosphere",
+      "settings": {}
+    },
+    "contact": {
+      "type": "contact-b2b",
+      "settings": {}
+    }
+  },
+  "order": ["hero","marquee","statement","products","brand_world","varieties","origin","atmosphere","contact"]
+}

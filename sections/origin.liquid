@@ -1,0 +1,67 @@
+{% comment %} IRTH — Origin Section {% endcomment %}
+<section id="origin">
+  <div class="container">
+    <div class="origin-grid">
+      <div class="reveal-left">
+        <p class="section-label">Origin · الأصل</p>
+        <p class="origin-sovereign-quote ar-text reveal">"{{ section.settings.quote_ar | default: 'من أرض النخيل إلى طاولة الأكابر' }}"</p>
+        <p class="origin-sovereign-quote en-text reveal">"{{ section.settings.quote_en | default: 'From the land of palms to the tables of the great.' }}"</p>
+        <h2 class="origin-h2">
+          <span class="ar-text">{{ section.settings.heading_ar | default: 'الأرض التي صنعت<br>هذا الصمت.' }}</span>
+          <span class="en-text">{{ section.settings.heading_en | default: 'The land that made<br>this silence.' }}</span>
+        </h2>
+        <p class="origin-body ar-text">{{ section.settings.body_ar | default: 'كلّ منتج في إرث يحمل في داخله قصة أرض. من حقول الزيتون في الضفة الغربية إلى نخيل المدينة المنورة — نحن نختار المصدر بعين الشاعر، لا بعين التاجر.' }}</p>
+        <p class="origin-body en-text">{{ section.settings.body_en | default: 'Every IRTH product carries within it the story of a land. From olive groves in the West Bank to the date palms of Madinah — we choose our sources with the eye of a poet, not a merchant.' }}</p>
+        <div class="origin-quote">
+          <p class="ar-text">"{{ section.settings.pullquote_ar | default: 'الجودة ليست في المكوّن فحسب — بل في القرار الذي أوصلك إليه.' }}"</p>
+          <p class="en-text">"{{ section.settings.pullquote_en | default: 'Quality is not only in the ingredient — it is in the decision that led you to it.' }}"</p>
+          <cite>— IRTH Founding Principle</cite>
+        </div>
+      </div>
+      <div class="origin-images reveal-right">
+        <div class="origin-img-main">
+          {%- if section.settings.image_main != blank -%}
+            <img src="{{ section.settings.image_main | image_url: width: 800 }}" alt="{{ section.settings.image_main.alt | escape }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'cream-4panel.png' | asset_url }}" alt="IRTH packaging" loading="lazy">
+          {%- endif -%}
+        </div>
+        <div class="origin-img-sm">
+          {%- if section.settings.image_sm1 != blank -%}
+            <img src="{{ section.settings.image_sm1 | image_url: width: 400 }}" alt="{{ section.settings.image_sm1.alt | escape }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'dates-cream-catalog.png' | asset_url }}" alt="Catalog" loading="lazy">
+          {%- endif -%}
+        </div>
+        <div class="origin-img-sm">
+          {%- if section.settings.image_sm2 != blank -%}
+            <img src="{{ section.settings.image_sm2 | image_url: width: 400 }}" alt="{{ section.settings.image_sm2.alt | escape }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'box-madinah-exterior.png' | asset_url }}" alt="Origins" loading="lazy">
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Origin",
+  "tag": "div",
+  "settings": [
+    { "type": "text",      "id": "quote_ar",      "label": "Opening quote (AR)" },
+    { "type": "text",      "id": "quote_en",      "label": "Opening quote (EN)" },
+    { "type": "textarea",  "id": "heading_ar",    "label": "Heading (AR)" },
+    { "type": "textarea",  "id": "heading_en",    "label": "Heading (EN)" },
+    { "type": "textarea",  "id": "body_ar",       "label": "Body (AR)" },
+    { "type": "textarea",  "id": "body_en",       "label": "Body (EN)" },
+    { "type": "textarea",  "id": "pullquote_ar",  "label": "Pull quote (AR)" },
+    { "type": "textarea",  "id": "pullquote_en",  "label": "Pull quote (EN)" },
+    { "type": "image_picker", "id": "image_main", "label": "Main image" },
+    { "type": "image_picker", "id": "image_sm1",  "label": "Small image 1" },
+    { "type": "image_picker", "id": "image_sm2",  "label": "Small image 2" }
+  ],
+  "presets": [{ "name": "Origin" }]
+}
+{% endschema %}

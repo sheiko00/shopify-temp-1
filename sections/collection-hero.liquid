@@ -1,0 +1,37 @@
+{% comment %} IRTH — Collection page hero with video {% endcomment %}
+<section class="collection-hero">
+  {%- if section.settings.video_url != blank -%}
+    <video class="collection-hero-video" autoplay muted loop playsinline>
+      <source src="{{ section.settings.video_url }}" type="video/mp4">
+    </video>
+  {%- endif -%}
+  <div class="collection-hero-bg"></div>
+  <div class="collection-hero-pattern"></div>
+  <div class="collection-hero-content">
+    <span class="collection-hero-label">{{ section.settings.label | default: 'Atelier · المعرض' }}</span>
+    <h1 class="collection-hero-h1">
+      <span class="ar-text">{{ section.settings.heading_ar | default: 'المجموعة' }}</span>
+      <span class="en-text">{{ section.settings.heading_en | default: 'The Collection' }}</span>
+    </h1>
+    <span class="collection-hero-arabic">{{ section.settings.arabic_sub | default: 'مجموعة إرث' }}</span>
+    <p class="collection-hero-sub ar-text">{{ section.settings.body_ar | default: 'كل قطعة تُروي حكايةً موروثة — تمور مختارة بعناية، زيوت أرضٍ عريقة، توابل نادرة من أسواق الشرق.' }}</p>
+    <p class="collection-hero-sub en-text" style="display:none">{{ section.settings.body_en | default: 'Each piece tells a story of heritage — hand-selected dates, ancient-earth oils, rare spices from eastern markets.' }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Hero",
+  "tag": "div",
+  "settings": [
+    { "type": "text",     "id": "video_url",  "label": "Video URL (.mp4)" },
+    { "type": "text",     "id": "label",      "label": "Label" },
+    { "type": "text",     "id": "heading_ar", "label": "Heading (AR)" },
+    { "type": "text",     "id": "heading_en", "label": "Heading (EN)" },
+    { "type": "text",     "id": "arabic_sub", "label": "Arabic subtitle" },
+    { "type": "textarea", "id": "body_ar",    "label": "Body (AR)" },
+    { "type": "textarea", "id": "body_en",    "label": "Body (EN)" }
+  ],
+  "presets": [{ "name": "Collection Hero" }]
+}
+{% endschema %}

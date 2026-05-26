@@ -1,0 +1,79 @@
+<style>
+.site-footer { background: var(--ink); color: var(--stone); padding: 80px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 60px; }
+.footer-logo-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.footer-logo-img { height: 52px; width: auto; opacity: 0.85; }
+.footer-tagline { font-family: var(--font-arabic); font-size: 1rem; color: var(--gold); }
+.footer-col-title { font-family: var(--font-label); font-size: 0.55rem; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 20px; }
+.footer-links { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.footer-links li a { font-family: var(--font-label); font-size: 0.65rem; letter-spacing: 0.15em; color: var(--stone); text-transform: uppercase; transition: color 0.3s; }
+.footer-links li a:hover { color: var(--gold); }
+.footer-divider { border: none; border-top: 1px solid rgba(201,164,92,0.12); margin: 48px 0 32px; }
+.footer-bottom { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-family: var(--font-label); font-size: 0.55rem; letter-spacing: 0.2em; color: var(--stone-lt); }
+.footer-legal a { font-family: var(--font-label); font-size: 0.55rem; letter-spacing: 0.2em; color: var(--stone-lt); margin-left: 24px; transition: color 0.3s; }
+.footer-legal a:hover { color: var(--gold); }
+@media (max-width: 768px) {
+  .site-footer { padding: 48px 24px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+}
+</style>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-logo-wrap">
+      <a href="{{ routes.root_url }}">
+        <img src="{{ 'logo-white.svg' | asset_url }}" alt="{{ shop.name }}" class="footer-logo-img" width="52" height="117">
+      </a>
+      <span class="footer-tagline">{{ section.settings.tagline_ar }}</span>
+      <p style="font-size:0.65rem;line-height:1.8;color:var(--stone);max-width:220px;">{{ section.settings.footer_desc }}</p>
+    </div>
+
+    <div>
+      <p class="footer-col-title">{{ section.settings.col2_title }}</p>
+      <ul class="footer-links">
+        {%- for link in section.settings.pages_menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-col-title">{{ section.settings.col3_title }}</p>
+      <ul class="footer-links">
+        <li><a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email }}</a></li>
+        {%- for link in section.settings.contact_menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+
+  <hr class="footer-divider">
+
+  <div class="footer-bottom">
+    <span class="footer-copy">© {{ 'now' | date: '%Y' }} {{ shop.name }} · {{ section.settings.rights_text }}</span>
+    <nav class="footer-legal" aria-label="Legal">
+      {%- for link in section.settings.legal_menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "tagline_ar", "label": "Arabic Tagline", "default": "من وحي المدينة" },
+    { "type": "text", "id": "footer_desc", "label": "Footer Description", "default": "إرث ليس متجراً — إرث أجواء. تراث حي تُجسّده كل علبة وكل حبّة." },
+    { "type": "text", "id": "col2_title", "label": "Column 2 Title", "default": "صفحات" },
+    { "type": "link_list", "id": "pages_menu", "label": "Pages Menu", "default": "footer-pages" },
+    { "type": "text", "id": "col3_title", "label": "Column 3 Title", "default": "تواصل" },
+    { "type": "text", "id": "contact_email", "label": "Contact Email", "default": "hello@irthmadina.com" },
+    { "type": "link_list", "id": "contact_menu", "label": "Contact Menu", "default": "footer-contact" },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal Menu", "default": "footer-legal" },
+    { "type": "text", "id": "rights_text", "label": "Rights Text", "default": "جميع الحقوق محفوظة" }
+  ]
+}
+{% endschema %}

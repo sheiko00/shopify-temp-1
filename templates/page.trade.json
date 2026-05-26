@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-trade",
+      "block_order": ["s1","s2","s3","t1","t2","t3"],
+      "blocks": {
+        "s1": { "type": "stat", "settings": { "number": "25+", "label_en": "Heritage Products", "label_ar": "منتج تراثي" } },
+        "s2": { "type": "stat", "settings": { "number": "4",   "label_en": "Target Markets",    "label_ar": "أسواق مستهدفة" } },
+        "s3": { "type": "stat", "settings": { "number": "B2B", "label_en": "Pre-launch Phase",  "label_ar": "مرحلة ما قبل الإطلاق" } },
+        "t1": {
+          "type": "tier",
+          "settings": {
+            "tier_label": "DISTRIBUTOR",
+            "title_ar": "الموزّع الإقليمي",
+            "title_en": "Regional Distributor",
+            "desc_ar": "توزيع مجموعة إرث الكاملة في سوق واحد — خليج، مصر، أوروبا أو أفريقيا.",
+            "desc_en": "Full IRTH range distribution in one market — Gulf, Egypt, Europe or Africa.",
+            "moq": "100 units / quarter"
+          }
+        },
+        "t2": {
+          "type": "tier",
+          "settings": {
+            "tier_label": "RETAILER",
+            "title_ar": "تاجر التجزئة",
+            "title_en": "Luxury Retailer",
+            "desc_ar": "عرض المجموعة في متاجر الفاخر، المفاهيمية، والمتاحف.",
+            "desc_en": "Stocking the collection in luxury, concept, and museum retail environments.",
+            "moq": "20 units / order"
+          }
+        },
+        "t3": {
+          "type": "tier",
+          "settings": {
+            "tier_label": "HOSPITALITY",
+            "title_ar": "الضيافة الفاخرة",
+            "title_en": "Luxury Hospitality",
+            "desc_ar": "شراكة مع الفنادق، المنتجعات، وشركات الطيران الفاخر.",
+            "desc_en": "Partnership with hotels, resorts, and premium airlines.",
+            "moq": "Custom programme"
+          }
+        }
+      },
+      "settings": {
+        "video_url": "",
+        "heading_ar": "شراكة تليق بالأثر",
+        "heading_en": "A partnership worthy of lasting impact",
+        "sub_ar": "نحن نختار شركاءنا كما نختار منتجاتنا — بمعيار الجودة والأثر لا الكمية.",
+        "sub_en": "We choose our partners the way we choose our products — by the standard of quality and impact, not quantity.",
+        "cta_heading_ar": "ابدأ شراكتك مع إرث",
+        "cta_heading_en": "Begin your IRTH partnership"
+      }
+    },
+    "contact": {
+      "type": "contact-b2b",
+      "settings": {
+        "heading_ar": "ابدأ الحوار",
+        "heading_en": "Start the conversation"
+      }
+    }
+  },
+  "order": ["main","contact"]
+}

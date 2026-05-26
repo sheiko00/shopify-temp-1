@@ -1,0 +1,8 @@
+[environments.production]
+# Replace with your store URL and theme ID after upload
+store = "your-store.myshopify.com"
+theme = ""
+
+[environments.development]
+store = "your-store.myshopify.com"
+theme = ""

@@ -1,0 +1,61 @@
+{
+  "general": {
+    "password_page": {
+      "login_form_heading": "Enter using password",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "signup_button_text": "Notify me when store launches",
+      "signup_form_success": "We'll send you an email when we launch!"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "enquire": "Enquire"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "checkout": "Checkout",
+      "update": "Update cart",
+      "remove": "Remove",
+      "subtotal": "Subtotal",
+      "total": "Total"
+    }
+  },
+  "collections": {
+    "general": {
+      "all": "All",
+      "dates": "Dates",
+      "honey": "Honey",
+      "spices": "Spices & Herbs",
+      "incense": "Incense",
+      "soul": "Soul Corner",
+      "gifts": "Gifts"
+    }
+  },
+  "navigation": {
+    "collection": "Collection",
+    "story": "Story",
+    "gifting": "Gifting",
+    "trade": "Trade",
+    "contact": "Contact",
+    "home": "Home"
+  },
+  "contact": {
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "market": "Target Market",
+      "message": "Message",
+      "send": "Send",
+      "success": "Message received. We will be in touch shortly."
+    }
+  }
+}

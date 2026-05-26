@@ -1,0 +1,109 @@
+{% comment %} IRTH — B2B Contact / Enquiry Form {% endcomment %}
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div>
+        <h2 class="contact-h2 reveal">
+          <span class="ar-text">{{ section.settings.heading_ar | default: 'تواصل معنا' }}</span>
+          <span class="en-text">{{ section.settings.heading_en | default: 'Get in touch' }}</span>
+        </h2>
+        <p class="contact-sub reveal ar-text">{{ section.settings.sub_ar | default: 'للشراكات التجارية، طلبات الجملة، وفرص التوزيع في الخليج ومصر وأوروبا وأفريقيا.' }}</p>
+        <p class="contact-sub reveal en-text" style="font-family:var(--font-label);font-size:0.8rem;line-height:1.9;color:var(--stone)">{{ section.settings.sub_en | default: 'For trade partnerships, wholesale orders, and distribution opportunities across Gulf, Egypt, Europe & Africa.' }}</p>
+
+        {%- form 'contact', id: 'irth-contact-form' -%}
+          {%- if form.posted_successfully? -%}
+            <p style="font-family:var(--font-label);font-size:0.75rem;letter-spacing:0.15em;color:var(--gold);padding:20px 0">
+              <span class="ar-text">تم استلام رسالتك. سنتواصل معك قريباً.</span>
+              <span class="en-text">Message received. We will be in touch shortly.</span>
+            </p>
+          {%- endif -%}
+          <div class="contact-form">
+            <div class="form-field">
+              <label for="ContactFormName">
+                <span class="ar-text">الاسم</span><span class="en-text">Name</span>
+              </label>
+              <input type="text" id="ContactFormName" name="contact[name]" value="{{ form.name }}" required>
+            </div>
+            <div class="form-field">
+              <label for="ContactFormEmail">
+                <span class="ar-text">البريد الإلكتروني</span><span class="en-text">Email</span>
+              </label>
+              <input type="email" id="ContactFormEmail" name="contact[email]" value="{{ form.email }}" required>
+            </div>
+            <div class="form-field">
+              <label for="ContactFormCompany">
+                <span class="ar-text">الشركة / المؤسسة</span><span class="en-text">Company / Organisation</span>
+              </label>
+              <input type="text" id="ContactFormCompany" name="contact[company]" value="{{ form.company }}">
+            </div>
+            <div class="form-field">
+              <label for="ContactFormMarket">
+                <span class="ar-text">السوق المستهدف</span><span class="en-text">Target Market</span>
+              </label>
+              <select id="ContactFormMarket" name="contact[market]">
+                <option value="">—</option>
+                <option value="Gulf">Gulf · الخليج</option>
+                <option value="Egypt">Egypt · مصر</option>
+                <option value="Europe">Europe · أوروبا</option>
+                <option value="Africa">Africa · أفريقيا</option>
+                <option value="Other">Other · أخرى</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="ContactFormBody">
+                <span class="ar-text">الرسالة</span><span class="en-text">Message</span>
+              </label>
+              <textarea id="ContactFormBody" name="contact[body]" rows="4">{{ form.body }}</textarea>
+            </div>
+            <button type="submit" class="form-submit">
+              <span class="ar-text">إرسال</span><span class="en-text">Send</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+      <div class="contact-info reveal-right">
+        <div class="contact-info-block">
+          <p class="contact-info-label">
+            <span class="ar-text">البريد الإلكتروني</span><span class="en-text">Email</span>
+          </p>
+          <p class="contact-info-value">hello@irth.co</p>
+        </div>
+        <div class="contact-info-block">
+          <p class="contact-info-label">
+            <span class="ar-text">الأسواق</span><span class="en-text">Markets</span>
+          </p>
+          <p class="contact-info-value" style="font-size:0.85rem;line-height:2">
+            Gulf · Egypt<br>Europe · Africa
+          </p>
+        </div>
+        <div class="contact-info-block">
+          <p class="contact-info-label">
+            <span class="ar-text">المقر التشغيلي</span><span class="en-text">Operations</span>
+          </p>
+          <p class="contact-info-value" style="font-size:0.85rem">Cairo, Egypt</p>
+        </div>
+        <div class="contact-info-block">
+          <p class="contact-info-label">
+            <span class="ar-text">الكيان القانوني</span><span class="en-text">Legal Entity</span>
+          </p>
+          <p class="contact-info-value" style="font-size:0.85rem">Spain · إسبانيا</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact B2B",
+  "tag": "div",
+  "settings": [
+    { "type": "text",     "id": "heading_ar", "label": "Heading (AR)", "default": "تواصل معنا" },
+    { "type": "text",     "id": "heading_en", "label": "Heading (EN)", "default": "Get in touch" },
+    { "type": "textarea", "id": "sub_ar",     "label": "Sub (AR)" },
+    { "type": "textarea", "id": "sub_en",     "label": "Sub (EN)" }
+  ],
+  "presets": [{ "name": "Contact B2B" }]
+}
+{% endschema %}

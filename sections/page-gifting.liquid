@@ -1,0 +1,108 @@
+{% comment %} IRTH — Gifting page {% endcomment %}
+
+<div style="display:grid;grid-template-columns:1fr 1fr;min-height:100vh">
+  <!-- Left: content -->
+  <div style="background:var(--cream);padding:160px 80px 80px;display:flex;flex-direction:column;justify-content:center">
+    <span style="font-family:var(--font-label);font-size:0.58rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;margin-bottom:24px;display:block">Gifting · الهدايا</span>
+    <h1 style="font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;color:var(--ink);line-height:1.1;margin-bottom:16px" class="reveal">
+      <span class="ar-text">{{ section.settings.heading_ar | default: 'هدية تليق<br>بمن تحب.' }}</span>
+      <span class="en-text">{{ section.settings.heading_en | default: 'A gift worthy<br>of those you love.' }}</span>
+    </h1>
+    <span style="font-family:var(--font-arabic);font-size:1.8rem;color:var(--gold);display:block;margin-bottom:40px" class="reveal">{{ section.settings.arabic_sub | default: 'اهدِ الموروث' }}</span>
+    <p style="font-size:0.85rem;line-height:2;color:var(--stone);max-width:440px;margin-bottom:48px" class="reveal ar-text">{{ section.settings.body_ar | default: 'كل هدية من إرث مُعبّأة يدوياً، وتأتي مع شهادة أصالة وقصة المنتج المُطبوعة على ورق أرجواني عتيق.' }}</p>
+    <p style="font-size:0.85rem;line-height:2;color:var(--stone);max-width:440px;margin-bottom:48px" class="reveal en-text">{{ section.settings.body_en | default: 'Every IRTH gift is hand-packed and comes with a certificate of authenticity and the product story printed on aged parchment paper.' }}</p>
+
+    <!-- Gift services -->
+    <div style="display:flex;flex-direction:column;gap:24px;margin-bottom:56px">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'service' -%}
+        <div style="display:flex;align-items:flex-start;gap:20px" class="reveal" {{ block.shopify_attributes }}>
+          <div style="width:36px;height:36px;border:1px solid rgba(201,164,92,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:16px"><path d="{{ block.settings.icon_path | default: 'M5 13l4 4L19 7' }}"/></svg>
+          </div>
+          <div>
+            <p style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink);margin-bottom:4px">
+              <span class="ar-text">{{ block.settings.title_ar }}</span>
+              <span class="en-text">{{ block.settings.title_en }}</span>
+            </p>
+            <p style="font-size:0.78rem;color:var(--stone);line-height:1.7" class="ar-text">{{ block.settings.desc_ar }}</p>
+            <p style="font-size:0.78rem;color:var(--stone);line-height:1.7" class="en-text">{{ block.settings.desc_en }}</p>
+          </div>
+        </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <a href="#contact" class="btn-gold reveal">
+      <span class="ar-text">اطلب هديتك</span><span class="en-text">Order your gift</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <!-- Right: video / image -->
+  <div style="position:relative;overflow:hidden;background:var(--ink);min-height:600px">
+    {%- if section.settings.video_url != blank -%}
+      <video style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85" autoplay muted loop playsinline>
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+    {%- elsif section.settings.image != blank -%}
+      <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="{{ section.settings.image.alt | escape }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85">
+    {%- endif -%}
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(253,250,245,0.12) 0%,transparent 40%);z-index:1"></div>
+  </div>
+</div>
+
+<!-- Gift boxes product grid -->
+{%- if section.settings.gift_collection != blank -%}
+<section style="background:var(--sand);padding:100px 80px">
+  <div class="container">
+    <p class="section-label reveal">Gift Sets · صناديق الهدايا</p>
+    <div class="product-grid" style="margin-top:60px">
+      {%- for product in section.settings.gift_collection.products -%}
+        {%- render 'product-card', product: product, category: 'gifts' -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Gifting Page",
+  "tag": "div",
+  "settings": [
+    { "type": "text",        "id": "video_url",       "label": "Right panel video URL" },
+    { "type": "image_picker","id": "image",            "label": "Right panel image (fallback)" },
+    { "type": "text",        "id": "heading_ar",       "label": "Heading (AR)" },
+    { "type": "text",        "id": "heading_en",       "label": "Heading (EN)" },
+    { "type": "text",        "id": "arabic_sub",       "label": "Arabic subtitle" },
+    { "type": "textarea",    "id": "body_ar",          "label": "Body (AR)" },
+    { "type": "textarea",    "id": "body_en",          "label": "Body (EN)" },
+    { "type": "collection",  "id": "gift_collection",  "label": "Gift sets collection" }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Gift Service",
+      "settings": [
+        { "type": "text",     "id": "icon_path", "label": "SVG path (d=)", "default": "M5 13l4 4L19 7" },
+        { "type": "text",     "id": "title_ar",  "label": "Title (AR)" },
+        { "type": "text",     "id": "title_en",  "label": "Title (EN)" },
+        { "type": "textarea", "id": "desc_ar",   "label": "Desc (AR)" },
+        { "type": "textarea", "id": "desc_en",   "label": "Desc (EN)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifting Page",
+      "blocks": [
+        { "type": "service", "settings": { "title_ar": "تغليف فاخر يدوي", "title_en": "Luxury hand-packing", "desc_ar": "كل صندوق يُعبّأ يدوياً بعناية فائقة.", "desc_en": "Every box hand-packed with exceptional care." } },
+        { "type": "service", "settings": { "title_ar": "شهادة الأصالة", "title_en": "Certificate of authenticity", "desc_ar": "مطبوعة على ورق أرجواني عتيق.", "desc_en": "Printed on aged parchment paper." } },
+        { "type": "service", "settings": { "title_ar": "رسالة شخصية", "title_en": "Personal message", "desc_ar": "أضف لمستك على بطاقة مكتوبة بخط اليد.", "desc_en": "Add your touch on a handwritten card." } },
+        { "type": "service", "settings": { "title_ar": "شحن عالمي", "title_en": "Worldwide shipping", "desc_ar": "نوصل للخليج، مصر، أوروبا وأفريقيا.", "desc_en": "Delivery to Gulf, Egypt, Europe & Africa." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

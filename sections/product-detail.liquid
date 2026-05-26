@@ -1,0 +1,149 @@
+{% comment %} IRTH — Product detail page {% endcomment %}
+
+<!-- Breadcrumb -->
+<nav class="breadcrumb" aria-label="breadcrumb">
+  <a href="{{ routes.root_url }}"><span class="ar-text">الرئيسية</span><span class="en-text">Home</span></a>
+  <span class="sep">·</span>
+  <a href="{{ routes.collections_url }}"><span class="ar-text">المجموعة</span><span class="en-text">Collection</span></a>
+  <span class="sep">·</span>
+  <span>{{ product.metafields.custom.name_ar | default: product.title }}</span>
+</nav>
+
+<!-- Detail layout -->
+<div class="product-detail">
+
+  <!-- LEFT: images -->
+  <div class="product-detail-visual">
+    <div class="product-img-main" id="productMainImg">
+      <img
+        src="{{ product.featured_image | image_url: width: 900 }}"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+        id="mainProductImg"
+      >
+    </div>
+    {%- if product.images.size > 1 -%}
+      <div class="product-img-thumbs">
+        {%- for img in product.images -%}
+          <button
+            class="product-thumb {% if forloop.first %}active{% endif %}"
+            data-src="{{ img | image_url: width: 900 }}"
+            aria-label="View image {{ forloop.index }}"
+          >
+            <img src="{{ img | image_url: width: 160 }}" alt="{{ img.alt | escape }}" loading="lazy">
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- RIGHT: info -->
+  <div class="product-detail-text">
+    <span class="product-detail-label">{{ product.type | default: product.vendor }}</span>
+    <h1 class="product-detail-h1 ar-text">{{ product.metafields.custom.name_ar | default: product.title }}</h1>
+    <h1 class="product-detail-h1 en-text">{{ product.title }}</h1>
+    <span class="product-detail-arabic ar-text">{{ product.metafields.custom.tagline_ar }}</span>
+    <span class="product-detail-arabic en-text" style="font-family:var(--font-display);font-size:1.3rem;color:var(--stone);display:block;margin-bottom:24px;font-style:italic">{{ product.metafields.custom.tagline_en }}</span>
+
+    <p class="product-tagline ar-text">{{ product.metafields.custom.tagline_ar }}</p>
+    <p class="product-tagline en-text">{{ product.metafields.custom.tagline_en }}</p>
+
+    <p class="product-desc ar-text">{{ product.metafields.custom.desc_ar | default: product.description | strip_html }}</p>
+    <p class="product-desc en-text">{{ product.description | strip_html }}</p>
+
+    <!-- Specs -->
+    {%- if product.metafields.custom.spec_contents_ar != blank -%}
+    <div class="product-specs">
+      {%- assign spec_keys_ar = 'المحتويات,التعبئة,الأصل,الوزن,الحد الأدنى للطلب' | split: ',' -%}
+      {%- assign spec_keys_en = 'Contents,Packaging,Origin,Weight,MOQ' | split: ',' -%}
+      {%- assign spec_vals_ar = product.metafields.custom.spec_contents_ar, product.metafields.custom.spec_packaging_ar, product.metafields.custom.spec_origin_ar, product.metafields.custom.spec_weight, product.metafields.custom.spec_moq -%}
+      {%- assign spec_vals_en = product.metafields.custom.spec_contents_en, product.metafields.custom.spec_packaging_en, product.metafields.custom.spec_origin_en, product.metafields.custom.spec_weight, product.metafields.custom.spec_moq -%}
+
+      {%- for key in spec_keys_ar -%}
+        {%- assign val_ar = spec_vals_ar[forloop.index0] -%}
+        {%- assign val_en = spec_vals_en[forloop.index0] -%}
+        {%- if val_ar != blank or val_en != blank -%}
+        <div class="product-spec-row">
+          <span class="spec-key ar-text">{{ key }}</span>
+          <span class="spec-key en-text">{{ spec_keys_en[forloop.index0] }}</span>
+          <span class="spec-val ar-text">{{ val_ar }}</span>
+          <span class="spec-val en-text">{{ val_en | default: val_ar }}</span>
+        </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    <!-- Variant selector (if product has variants) -->
+    {%- if product.variants.size > 1 -%}
+      {%- form 'product', product -%}
+        <div class="form-field" style="margin-bottom:24px">
+          <label for="variant-select" class="spec-key">
+            <span class="ar-text">الاختيار</span><span class="en-text">Select</span>
+          </label>
+          <select id="variant-select" name="id" style="border-bottom:1px solid rgba(28,23,16,0.2);padding:10px 0;font-family:var(--font-label);font-size:0.85rem;color:var(--ink);background:transparent;outline:none;cursor:pointer;width:100%">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+                {{ variant.title }} {% unless variant.available %}— {{ 'Sold out' }}{% endunless %}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endform -%}
+    {%- endif -%}
+
+    <!-- Actions -->
+    <div class="product-actions">
+      <!-- B2B enquiry (primary) -->
+      <a href="#contact" class="product-enquire-btn">
+        <span class="ar-text">استعلم عن الطلب</span>
+        <span class="en-text">Enquire</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:18px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <!-- Add to cart (retail, when enabled) -->
+      {%- if product.available and section.settings.show_add_to_cart -%}
+        {%- form 'product', product -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" class="product-add-cart">
+            <span class="ar-text">أضف للسلة</span>
+            <span class="en-text">Add to Cart</span>
+          </button>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+
+    {%- if product.metafields.custom.spec_moq != blank -%}
+      <span class="product-moq ar-text">الحد الأدنى: {{ product.metafields.custom.spec_moq }}</span>
+      <span class="product-moq en-text">MOQ: {{ product.metafields.custom.spec_moq }}</span>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+// Thumbnail switcher
+document.querySelectorAll('.product-thumb').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.product-thumb').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var mainImg = document.getElementById('mainProductImg');
+    if (mainImg) mainImg.src = btn.dataset.src;
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Product Detail",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_add_to_cart",
+      "label": "Show Add to Cart button",
+      "default": false,
+      "info": "Enable when ready for retail. Keep off for B2B-only enquiry mode."
+    }
+  ],
+  "presets": [{ "name": "Product Detail" }]
+}
+{% endschema %}

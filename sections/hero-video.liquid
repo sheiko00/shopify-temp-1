@@ -1,0 +1,94 @@
+{% comment %} IRTH — Hero Video Section {% endcomment %}
+
+<section id="hero">
+  {%- if section.settings.video_url != blank -%}
+    <video id="hero-video" autoplay muted loop playsinline>
+      <source src="{{ section.settings.video_url }}" type="video/mp4">
+    </video>
+  {%- elsif section.settings.video_shopify != blank -%}
+    <video id="hero-video" autoplay muted loop playsinline>
+      {{ section.settings.video_shopify | video_tag: autoplay: true, muted: true, loop: true, playsinline: true }}
+    </video>
+  {%- endif -%}
+  <div class="hero-overlay"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">{{ section.settings.eyebrow | default: '— من وحي المدينة · INSPIRED BY MADINAH —' }}</p>
+    <h1 class="hero-arabic">{{ section.settings.heading_ar | default: 'إرث' }}</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-en">{{ section.settings.heading_en | default: 'PURE HERITAGE &nbsp;·&nbsp; LASTING IMPACT' }}</p>
+    <p class="hero-tagline">
+      <span class="ar-text">{{ section.settings.tagline_ar | default: 'تحمل النقاء.. <em>ويصنع الأثر</em>' }}</span>
+      <span class="en-text">{{ section.settings.tagline_en | default: 'Carries purity.. <em>and leaves a mark</em>' }}</span>
+    </p>
+  </div>
+  <div class="hero-maison">{{ section.settings.maison_text | default: 'IRTHMADINA.COM' }}</div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Video",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Video"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL (CDN or external)",
+      "info": "Direct .mp4 URL from Shopify Files or CDN"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "— من وحي المدينة · INSPIRED BY MADINAH —"
+    },
+    {
+      "type": "text",
+      "id": "heading_ar",
+      "label": "Arabic heading",
+      "default": "إرث"
+    },
+    {
+      "type": "text",
+      "id": "heading_en",
+      "label": "English heading",
+      "default": "PURE HERITAGE · LASTING IMPACT"
+    },
+    {
+      "type": "text",
+      "id": "tagline_ar",
+      "label": "Arabic tagline",
+      "default": "تحمل النقاء.. ويصنع الأثر"
+    },
+    {
+      "type": "text",
+      "id": "tagline_en",
+      "label": "English tagline",
+      "default": "Carries purity.. and leaves a mark"
+    },
+    {
+      "type": "text",
+      "id": "maison_text",
+      "label": "Maison URL text",
+      "default": "IRTHMADINA.COM"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Video"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+{% comment %} IRTH — Generic page (privacy, terms, etc.) {% endcomment %}
+<div style="padding:160px 80px 100px;max-width:800px;margin:0 auto">
+  <h1 style="font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:300;color:var(--ink);margin-bottom:48px">{{ page.title }}</h1>
+  <div style="font-size:0.9rem;line-height:2.1;color:var(--stone)">
+    {{ page.content }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "div",
+  "settings": [],
+  "presets": [{ "name": "Page" }]
+}
+{% endschema %}

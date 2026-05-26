@@ -1,0 +1,105 @@
+{% comment %} IRTH — Story / About page {% endcomment %}
+
+<!-- Hero -->
+<section style="position:relative;height:70vh;min-height:520px;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)">
+  {%- if section.settings.video_url != blank -%}
+    <video style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.4;pointer-events:none;filter:saturate(0.7)" autoplay muted loop playsinline>
+      <source src="{{ section.settings.video_url }}" type="video/mp4">
+    </video>
+  {%- endif -%}
+  <div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(28,23,16,0.6) 0%,rgba(28,23,16,0.25) 50%,rgba(28,23,16,0.75) 100%);z-index:1"></div>
+  <div style="position:relative;z-index:3;padding:0 80px 80px;max-width:800px">
+    <span style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:20px">{{ section.settings.label | default: 'Story · القصة' }}</span>
+    <h1 style="font-family:var(--font-display);font-size:clamp(3rem,6vw,5rem);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:12px">
+      <span class="ar-text">{{ section.settings.heading_ar | default: 'من وحي المدينة' }}</span>
+      <span class="en-text">{{ section.settings.heading_en | default: 'Inspired by Madinah' }}</span>
+    </h1>
+    <span style="font-family:var(--font-arabic);font-size:clamp(1.8rem,4vw,3rem);color:var(--gold);display:block">{{ section.settings.arabic_sub | default: 'قصة إرث' }}</span>
+  </div>
+</section>
+
+<!-- Story chapters -->
+<section style="background:var(--cream);padding:100px 80px">
+  <div style="max-width:760px;margin:0 auto">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'chapter' -%}
+      <div style="margin-bottom:80px" {{ block.shopify_attributes }}>
+        <span style="font-family:var(--font-label);font-size:0.58rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:16px">{{ block.settings.label }}</span>
+        <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:var(--ink);line-height:1.2;margin-bottom:24px" class="reveal">
+          <span class="ar-text">{{ block.settings.heading_ar }}</span>
+          <span class="en-text">{{ block.settings.heading_en }}</span>
+        </h2>
+        <p style="font-size:0.9rem;line-height:2.1;color:var(--stone);margin-bottom:16px" class="reveal ar-text">{{ block.settings.body_ar }}</p>
+        <p style="font-size:0.9rem;line-height:2.1;color:var(--stone)" class="reveal en-text">{{ block.settings.body_en }}</p>
+      </div>
+      {%- elsif block.type == 'quote' -%}
+      <blockquote style="border-right:2px solid var(--gold);padding:24px 32px;margin:60px 0;background:var(--sand)" {{ block.shopify_attributes }}>
+        <p style="font-family:var(--font-arabic);font-size:1.4rem;color:var(--ink);line-height:1.8;margin-bottom:12px">"{{ block.settings.quote_ar }}"</p>
+        <p style="font-family:var(--font-display);font-size:1.1rem;font-style:italic;color:var(--stone)">"{{ block.settings.quote_en }}"</p>
+      </blockquote>
+      {%- elsif block.type == 'image' -%}
+      <div style="margin:60px 0;overflow:hidden" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.image.alt | escape }}" loading="lazy" style="filter:saturate(0.75);transition:filter 0.6s">
+        {%- endif -%}
+        {%- if block.settings.caption != blank -%}
+          <p style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.2em;color:var(--stone);margin-top:12px;text-align:center">{{ block.settings.caption }}</p>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story Page",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "video_url",   "label": "Hero video URL" },
+    { "type": "text", "id": "label",       "label": "Hero label" },
+    { "type": "text", "id": "heading_ar",  "label": "Hero heading (AR)" },
+    { "type": "text", "id": "heading_en",  "label": "Hero heading (EN)" },
+    { "type": "text", "id": "arabic_sub",  "label": "Arabic subtitle" }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Chapter",
+      "settings": [
+        { "type": "text",     "id": "label",      "label": "Chapter label" },
+        { "type": "text",     "id": "heading_ar", "label": "Heading (AR)" },
+        { "type": "text",     "id": "heading_en", "label": "Heading (EN)" },
+        { "type": "textarea", "id": "body_ar",    "label": "Body (AR)" },
+        { "type": "textarea", "id": "body_en",    "label": "Body (EN)" }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "Pull Quote",
+      "settings": [
+        { "type": "textarea", "id": "quote_ar", "label": "Quote (AR)" },
+        { "type": "textarea", "id": "quote_en", "label": "Quote (EN)" }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "image_picker", "id": "image",   "label": "Image" },
+        { "type": "text",         "id": "caption", "label": "Caption" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Story Page",
+      "blocks": [
+        { "type": "chapter", "settings": { "label": "THE ORIGIN · البداية", "heading_ar": "من أرض النخيل", "heading_en": "From the land of palms", "body_ar": "وُلدت فكرة إرث في المدينة المنورة، بين نخلة وأخرى، في صمت البساتين القديمة.", "body_en": "The idea of IRTH was born in Madinah, between one palm and another, in the silence of ancient groves." } },
+        { "type": "quote", "settings": { "quote_ar": "إرث ليست مجرد علامة — هي موقف من الجمال.", "quote_en": "IRTH is not merely a brand — it is a stance on beauty." } },
+        { "type": "chapter", "settings": { "label": "THE MISSION · الرسالة", "heading_ar": "تحمل النقاء ويصنع الأثر", "heading_en": "Carry purity, leave a mark", "body_ar": "نؤمن أن الفاخر لا يُقاس بالثمن، بل بالقصة التي يحملها.", "body_en": "We believe luxury is not measured by price, but by the story it carries." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

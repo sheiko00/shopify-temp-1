@@ -1,0 +1,105 @@
+{% comment %} IRTH — Featured Products Carousel {% endcomment %}
+<section id="products">
+  <div class="container">
+    <div class="products-header">
+      <p class="section-label reveal" style="justify-content:center">Our Collection · مجموعتنا</p>
+      <h2 class="products-title reveal">
+        <span class="ar-text">{{ section.settings.heading_ar | default: 'ستة عوالم. أثرٌ لا يُنسى.' }}</span>
+        <span class="en-text">{{ section.settings.heading_en | default: 'Six worlds. An unforgettable mark.' }}</span>
+      </h2>
+      <p class="products-subtitle reveal">من وحي المدينة · Inspired by Madinah</p>
+    </div>
+  </div>
+  <div class="products-scroll-wrap">
+    <div class="products-track" id="productsTrack">
+
+      {%- assign featured = section.settings.collection -%}
+      {%- if featured != blank -%}
+        {%- for product in featured.products limit: section.settings.products_limit -%}
+          {%- assign category_tag = product.tags | join: ',' | downcase -%}
+          {%- assign label_text = product.type | default: product.vendor -%}
+          <a href="{{ product.url }}" class="product-card reveal" style="transition-delay:{{ forloop.index0 | times: 0.1 }}s">
+            <div class="product-card-img">
+              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | escape }}" loading="lazy">
+              <div class="product-card-img-overlay"></div>
+            </div>
+            <div class="product-card-body">
+              <p class="product-card-label">{{ label_text }}</p>
+              <h3 class="product-card-name ar-text">{{ product.metafields.custom.name_ar | default: product.title }}</h3>
+              <h3 class="product-card-name en-text">{{ product.title }}</h3>
+              <p class="product-card-arabic ar-text">{{ product.metafields.custom.short_desc_ar | default: product.description | strip_html | truncate: 60 }}</p>
+              <p class="product-card-arabic en-text" style="font-family:var(--font-label);font-size:0.75rem;color:var(--stone-lt);text-align:left">{{ product.description | strip_html | truncate: 80 }}</p>
+              <span class="product-card-cta">
+                <span class="ar-text">استكشف</span><span class="en-text">Explore</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Fallback static cards (shown in theme editor with no collection selected) -->
+        <div class="product-card reveal">
+          <div class="product-card-img">
+            <img src="{{ 'dates-cream-linen.png' | asset_url }}" alt="عجوة المدينة" loading="lazy">
+            <div class="product-card-img-overlay"></div>
+          </div>
+          <div class="product-card-body">
+            <p class="product-card-label">Dates · تمور المدينة</p>
+            <h3 class="product-card-name ar-text">عجوة المدينة المنورة</h3>
+            <h3 class="product-card-name en-text">Madinah Ajwa Dates</h3>
+            <p class="product-card-arabic ar-text">٤٠٠ جم · مختارة بعناية · شهادة منشأ</p>
+            <span class="product-card-cta">
+              <span class="ar-text">استكشف</span><span class="en-text">Explore</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+  <div class="products-nav">
+    <button class="products-nav-btn" id="prevBtn" aria-label="Previous">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="products-nav-btn" id="nextBtn" aria-label="Next">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection to feature"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "label": "Number of products",
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "heading_ar",
+      "label": "Arabic heading",
+      "default": "ستة عوالم. أثرٌ لا يُنسى."
+    },
+    {
+      "type": "text",
+      "id": "heading_en",
+      "label": "English heading",
+      "default": "Six worlds. An unforgettable mark."
+    }
+  ],
+  "presets": [{ "name": "Featured Products" }]
+}
+{% endschema %}

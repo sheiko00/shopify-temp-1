@@ -1,0 +1,31 @@
+{
+  "sections": {
+    "hero": {
+      "type": "collection-hero",
+      "settings": {
+        "video_url": "",
+        "label": "Atelier · المعرض",
+        "heading_ar": "المجموعة",
+        "heading_en": "The Collection",
+        "arabic_sub": "مجموعة إرث",
+        "body_ar": "كل قطعة تُروي حكايةً موروثة — تمور مختارة بعناية، زيوت أرضٍ عريقة، توابل نادرة من أسواق الشرق.",
+        "body_en": "Each piece tells a story of heritage — hand-selected dates, ancient-earth oils, rare spices from eastern markets."
+      }
+    },
+    "grid": {
+      "type": "collection-grid",
+      "settings": {
+        "show_banner": true,
+        "banner_ar": "إرث ليست متجراً — هي ذاكرة.",
+        "banner_en": "IRTH is not a store — it is a memory.",
+        "banner_sub_ar": "كل قطعة تحمل قصة أرض ووقت وإنسان.",
+        "banner_sub_en": "Each piece carries the story of a land, a time, and a person."
+      }
+    },
+    "contact": {
+      "type": "contact-b2b",
+      "settings": {}
+    }
+  },
+  "order": ["hero","grid","contact"]
+}

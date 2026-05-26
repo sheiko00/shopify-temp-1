@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-gifting",
+      "block_order": ["sv1","sv2","sv3","sv4"],
+      "blocks": {
+        "sv1": { "type": "service", "settings": { "icon_path": "M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM12 14a2 2 0 100-4 2 2 0 000 4z", "title_ar": "تغليف فاخر يدوي", "title_en": "Luxury hand-packing", "desc_ar": "كل صندوق يُعبّأ يدوياً بعناية فائقة وأناقة لا مثيل لها.", "desc_en": "Every box hand-packed with exceptional care and unmatched elegance." } },
+        "sv2": { "type": "service", "settings": { "icon_path": "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z", "title_ar": "شهادة الأصالة", "title_en": "Certificate of authenticity", "desc_ar": "مطبوعة على ورق أرجواني عتيق مع قصة المنتج.", "desc_en": "Printed on aged parchment paper with the product story." } },
+        "sv3": { "type": "service", "settings": { "icon_path": "M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z", "title_ar": "رسالة شخصية", "title_en": "Personal message", "desc_ar": "أضف لمستك على بطاقة مكتوبة بخط اليد بالحبر الذهبي.", "desc_en": "Add your touch on a card handwritten in gold ink." } },
+        "sv4": { "type": "service", "settings": { "icon_path": "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h.5a2.5 2.5 0 002-2.5V3.935m-5-1.96A9 9 0 103 12", "title_ar": "شحن عالمي", "title_en": "Worldwide shipping", "desc_ar": "نوصل للخليج، مصر، أوروبا وأفريقيا بتغليف محكم وآمن.", "desc_en": "Delivery to Gulf, Egypt, Europe & Africa in secure packaging." } }
+      },
+      "settings": {
+        "video_url": "",
+        "heading_ar": "هدية تليق بمن تحب.",
+        "heading_en": "A gift worthy of those you love.",
+        "arabic_sub": "اهدِ الموروث",
+        "body_ar": "كل هدية من إرث مُعبّأة يدوياً، وتأتي مع شهادة أصالة وقصة المنتج المُطبوعة على ورق أرجواني عتيق.",
+        "body_en": "Every IRTH gift is hand-packed and comes with a certificate of authenticity and the product story printed on aged parchment paper."
+      }
+    },
+    "contact": {
+      "type": "contact-b2b",
+      "settings": {
+        "heading_ar": "اطلب هديتك",
+        "heading_en": "Order your gift"
+      }
+    }
+  },
+  "order": ["main","contact"]
+}
